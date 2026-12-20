@@ -1,6 +1,6 @@
 # Recipient review in Zingo PC
 
-**Scope.** A reader can check the recipient of optional support for a disclosed forecast. The review runs in the Zingo PC Electron client and ends before payment. It cannot change the PV1 verification result. The [challenge](https://buildz.cash/challenge/zingo) contribution lives in this private repository. We have neither published an upstream fork nor requested an upstream merge.
+**Scope.** A reader can check the recipient of optional support for a disclosed forecast. The review runs in the Zingo PC Electron client and ends before payment. It cannot change the PV1 verification result. The [challenge](https://buildz.cash/challenge/zingo) contribution lives in this repository. We have neither published an upstream fork nor requested an upstream merge.
 
 ![Zingo PC comparing the author statement with the testnet directory](screens/r4/zingo.png)
 
@@ -48,7 +48,7 @@ Upstream `yarn setup` uses the frozen lockfile, runs its allowlisted scripts and
 
 ## Try the two requests
 
-1. Run `npm start` in PredictionVault. On **Example**, expand **Review recipient in Zingo**. Save the regular request and the test copy with a modified address. Alternatively use the checked-in [public statement](../examples/support.json). There is no private opening in either request.
+1. Run `npm start` in PredictionVault. Choose **Check example → Open evidence** and expand **Review recipient in Zingo**. Save the regular request and the test copy with a modified address. Alternatively use the checked-in [public statement](../examples/support.json). There is no private opening in either request.
 2. From the same terminal that built Zingo, run the following command. Only this unpackaged review launch was tested end to end. It uses the production renderer in a fresh Electron profile. Leave installed consumer wallets closed.
 
 ```sh
@@ -58,7 +58,7 @@ Upstream `yarn setup` uses the frozen lockfile, runs its allowlisted scripts and
 )
 ```
 
-3. Choose **Review PredictionVault recipient**. Compare the entire trusted fingerprint with one obtained independently. The prefilled value is for the fixture author only. The [manifest published before the transfers](https://github.com/Rrollan/prediction-vault/blob/6edd7480a822955b3fa3ade375205964f6d1e3c4/examples/manifest.json) documents the example. A download that supplies its own pin cannot establish trust.
+3. Choose **Review PredictionVault recipient**. Compare the entire trusted fingerprint with one obtained independently. The prefilled value is for the fixture author only. The [demo manifest](../examples/manifest.json) documents the example. A download that supplies its own pin cannot establish trust.
 4. Choose **Open signed request**. Pasting the local `pv-zns:1:` data link and choosing **Check signature** is equivalent. No URL handler is installed. Signature, profile and recipient format checks are local.
 5. Read the metadata disclosure. Opt in to **Look up now**. Compare the two full Unified Addresses, registration block, source tip and reported confirmations. Approve a second lookup with **Recheck & review** within 60 seconds. Expect **Review complete · no transaction** only after two fresh, consistent responses. If the directory changes or becomes unavailable, stop and start over.
 6. Choose **Another request** and open the tampered copy. An invalid signature blocks the lookup. There is no Send button in this flow.

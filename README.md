@@ -1,19 +1,28 @@
-# pact · PredictionVault
+<p align="center"><img src="docs/daylight/brand.png" width="166" alt="pact"></p>
 
-**Can a newsletter change a forecast after the deadline?** Compare a post with two signed records, find the missing one and change one cent to see the difference.
+<h1 align="center">Can you tell if a forecast changed?</h1>
 
-[Zcash Build Weekend Kazakhstan 2026 · III · Records & Verification](https://buildz.cash/#records-verification) · [Zingo extension](docs/ZINGO.md) · [Demo](docs/DEMO.md) · [Test results](docs/QA.md) · [Privacy](docs/PRIVACY.md)
+<p align="center">Zcash Build Weekend Kazakhstan 2026 · Category III · Records &amp; Verification</p>
+<p align="center"><a href="https://github.com/Rrollan/pact-buildz-2026/releases/download/v1.0.0/Pact-BuildZ.mp4"><b>Watch the 2:25 demo</b></a> · <a href="docs/DEMO.md">Chapters &amp; captions</a> · <a href="docs/QA.md">Test results</a> · <a href="docs/ZINGO.md">Zingo extension</a> · <a href="docs/PRIVACY.md">Privacy</a></p>
 
-**Quick start** with Node 22.23.2 in a clean checkout
+[![Beacon’s forecast and the three steps of a forecast](docs/daylight/home_en.webp)](https://github.com/Rrollan/pact-buildz-2026/releases/tag/v1.0.0)
+
+**Find the missing post. Change one cent. Check both transactions.** Pact compares a published forecast with a signed commitment recorded in a shielded Zcash transaction. The author decides when to disclose the price.
+
+### Try it in a minute
+
+Run these commands from a fresh [checkout](#4-installation) with Node 22.23.2. No funds, credentials or wallet required.
 
 ```sh
 npm ci
 npm start
 ```
 
-Open the printed loopback URL and select **Check example**. No wallet, transfers or credentials are needed. To include the live network lookup, install Rust 1.97+ and use `npm run connected` in place of `npm start`. Choose **Open evidence → Check on Zcash testnet → Check both blocks**. The project keeps saved evidence, public network checks and your own practice journal separate.
+1. Open the printed local URL and choose **Check example**. Beacon’s second signed record is missing from our sample post.
+2. Choose **Add 1 cent to the copy**. Inspect the changed digit, then restore the original.
+3. For a live lookup, run `npm run scanner` once with Rust 1.97+ in another terminal. Choose **Open evidence → Check on Zcash testnet → Check both blocks**. [See the expected result](docs/screens/connected.webp).
 
-![Beacon’s post and the three steps of a forecast](docs/daylight/home_en.webp)
+To include the network reader from the start, use `npm run connected` in place of `npm start`. The practice journal runs locally. A complete inbox scan has [additional requirements](docs/LIVE.md).
 
 ## 1. Team
 
@@ -42,10 +51,10 @@ A website operator can change a report or take the site down. A reader with an a
 
 ## 4. Installation
 
-Tested on macOS arm64 with Node 22.23.2, npm 10.9.8 and current Chromium, Firefox and WebKit. Use a browser supporting Web Crypto and Ed25519. Private repository access requires an authorized GitHub account.
+Tested on macOS arm64 with Node 22.23.2, npm 10.9.8 and current Chromium, Firefox and WebKit. Use a browser supporting Web Crypto and Ed25519.
 
 ```sh
-gh repo clone Rrollan/pact-buildz-2026
+git clone https://github.com/Rrollan/pact-buildz-2026.git
 cd pact-buildz-2026
 git rev-parse HEAD
 npm ci
@@ -81,7 +90,7 @@ Under **Find a record or open a list**, use **Open a signed list** to try `examp
 
 **Author walkthrough.** In a fresh practice ledger choose **Create a forecast → Set a short deadline → Continue**. Save the recovery file privately. Reopen the same file and choose **Save forecast**. After the countdown, open the record in **Ledger**, import the recovery file and choose **Reveal prediction**. Keep the recovery file private. Share the disclosure only if you intend to publish the opening. **Verify this record** reports a local match.
 
-**Independent offline check.** Stop the web service. Use a second checkout with Node alone. Confirm the profile fingerprint through a trusted channel first. For this public example, compare it with the [profile committed before either transfer](https://github.com/Rrollan/prediction-vault/commit/6edd7480a822955b3fa3ade375205964f6d1e3c4). A value from the same bundle cannot independently establish identity.
+**Independent offline check.** Stop the web service. Use a second checkout with Node alone. Confirm the profile fingerprint through a trusted channel first. The [example manifest](examples/manifest.json) contains the test profile used below. A value from the same bundle cannot independently establish identity.
 
 ```sh
 PIN=177555209048140fca40c6e835b9d839a2ca767ff4b1db1b68df7623e6c98edc

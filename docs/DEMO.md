@@ -1,6 +1,6 @@
 # pact · Watch a forecast change by one cent
 
-**2 minutes 25 seconds** · English narration · [English captions](Pact-BuildZ.en.srt) · [Русские субтитры](Pact-BuildZ.ru.srt)
+[**Watch the demo · 2 minutes 25 seconds**](https://github.com/Rrollan/pact-buildz-2026/releases/download/v1.0.0/Pact-BuildZ.mp4) · English narration · [English captions](Pact-BuildZ.en.srt) · [Русские субтитры](Pact-BuildZ.ru.srt)
 
 One continuous screen recording of this implementation using an isolated local journal. The browser runs with a real clock. The public lookup contacts the network during the take. No wallet, personal data, new payments or private key exports are shown.
 
