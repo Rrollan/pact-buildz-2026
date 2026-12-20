@@ -1,0 +1,9 @@
+[package]
+name = "pv-wallet-check"
+version = "1.0.0"
+edition = "2024"
+publish = false
+description = "Read-only interoperability check using the ZIP 321 parser from zecd 0.11.0-rc1"
+
+[dependencies]
+zip321 = { package = "zakura-zip321", version = "=7.0.0-rc.1" }

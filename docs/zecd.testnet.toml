@@ -1,0 +1,12 @@
+# Dedicated PredictionVault testnet payer only. No passwords in configuration.
+network = "testnet"
+[backend]
+server = "zecrocks"
+[rpc]
+bind = "127.0.0.1"
+port = 19312
+allowed_methods = ["getblockchaininfo", "getnetworkinfo", "getwalletinfo", "getnewaddress", "gettransaction", "listtransactions", "sendtoaddress"]
+[spend]
+privacy_policy = "FullPrivacy"
+trusted_confirmations = 1
+untrusted_confirmations = 2

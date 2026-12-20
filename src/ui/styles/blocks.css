@@ -1,0 +1,55 @@
+.network-check {
+  border-block-end: 1px solid var(--line);
+}
+.network-check summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  list-style: none;
+  font-weight: 600;
+  color: var(--blue);
+}
+.network-check summary svg:last-child {
+  margin-left: auto;
+}
+.network-check[open] summary svg:last-child {
+  rotate: 180deg;
+}
+.block-panel {
+  margin: 0 0 16px;
+  padding: clamp(14px, 2vw, 22px);
+  background: #e5f7f0;
+  border-radius: 22px;
+  line-height: 1.42;
+  overflow-wrap: anywhere;
+}
+.block-panel h3,
+.block-panel li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #165e49;
+}
+.block-panel h3 {
+  font-size: 1.32rem;
+  margin: 0 0 9px;
+}
+.block-panel ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  padding: 0;
+  margin: 14px 0;
+}
+.block-panel .button {
+  margin-top: 14px;
+}
+.block-panel code {
+  display: block;
+  padding: 10px;
+  background: white;
+  border-radius: 10px;
+  margin-top: 10px;
+}

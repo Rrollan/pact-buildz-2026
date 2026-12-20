@@ -1,0 +1,8 @@
+{
+  "before": "Due",
+  "observedBefore": "2026-12-19T15:59:59.055Z",
+  "boundary": "2026-12-19T16:01:00.000Z",
+  "after": "Overdue",
+  "observedAfter": "2026-12-19T16:01:00.188Z",
+  "requestsOtherThanGet": 0
+}

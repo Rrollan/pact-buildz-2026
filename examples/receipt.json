@@ -1,0 +1,41 @@
+{
+  "actions": 171,
+  "blocks": 96,
+  "from": 4762739,
+  "notes": [
+    {
+      "hash": "0000129ca77fb338ae76d61de41bf93ba5f9141bcdcc51102aab473e3013e986",
+      "height": 4762768,
+      "memo": "[\"PV1\",\"testnet\",\"177555209048140fca40c6e835b9d839a2ca767ff4b1db1b68df7623e6c98edc\",\"1\",\"0000000000000000000000000000000000000000000000000000000000000000\",\"2026-12-19T15:18:00Z\",\"505d0627ca1ffd7d365d2905190385af07815b20230dd5ae825e86c0a3b6baaa\",\"f2823a7ff7caa1306fde667ef19450c45a4fe59986d1a90f8265c5c4b42875fc79f58154b1648dcc4e83af76aa78af16391e9f223e631b6c4d8718e1b6f6b600\"]",
+      "output": 1,
+      "pool": "ironwood",
+      "time": 1797692626,
+      "txid": "c4fae67b028f4eab40e0756b69a547fb93e552ff4b52bef8b82c4853e8254140",
+      "zatoshi": 10000
+    },
+    {
+      "hash": "0000081254e647d27fb8640da85b559f78eeba8c9f681bc16836a49f803212a2",
+      "height": 4762832,
+      "memo": "[\"PV1\",\"testnet\",\"177555209048140fca40c6e835b9d839a2ca767ff4b1db1b68df7623e6c98edc\",\"2\",\"505d0627ca1ffd7d365d2905190385af07815b20230dd5ae825e86c0a3b6baaa\",\"2026-12-19T15:46:00Z\",\"269f554a57a202547c082f35dd3fc75f2850fd099e79eae35a3e0093110b7ce8\",\"59b960277fc4635a66506f78e376845a63fe6151cfc4c90c2a720b4fb907de9fca9ec0c531951599c46c8351f51c9926577f027346b1850ac2d6ed2612448d0d\"]",
+      "output": 0,
+      "pool": "ironwood",
+      "time": 1797694268,
+      "txid": "2b3d40e82a5020f5bafd3d027f89229c0f1177b4724e1eb0a3a77385bae7c252",
+      "zatoshi": 10000
+    }
+  ],
+  "receiver": {
+    "address": "utest1g8rzyssjn307w50wcxf88vmmc7x9t7k2wk2y3jemzmwdavqttemjx8e99pfcuvfzh7rc4tjsljl4kqyfmpc6rg4eelnr34ja9cm3cd22",
+    "viewKeyFingerprint": "2f3f0c4266490719b435f83d54f9361516e256cf3626fb36a5592bf6b006439a"
+  },
+  "tip": {
+    "branch": "42e13092",
+    "hash": "00006cdf7b15f49647c62964cd725d4d5d0aa5373e04f4db6b00634714a08c31",
+    "height": 4762834,
+    "network": "testnet",
+    "protocol": "v0.7.0",
+    "source": "https://testnet.zec.rocks:443",
+    "time": 1797694280,
+    "version": "v0.7.0"
+  }
+}

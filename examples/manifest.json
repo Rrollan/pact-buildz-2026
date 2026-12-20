@@ -1,0 +1,11 @@
+{
+  "format": "PV1",
+  "network": "testnet",
+  "purpose": "PredictionVault public commitments only",
+  "pool": "ironwood",
+  "address": "utest1g8rzyssjn307w50wcxf88vmmc7x9t7k2wk2y3jemzmwdavqttemjx8e99pfcuvfzh7rc4tjsljl4kqyfmpc6rg4eelnr34ja9cm3cd22",
+  "authorKey": "bcb0ccb3bba785efe6ca1ea94184c698a3c3eea90b8f22010e505959c7655135",
+  "viewKeyFingerprint": "2f3f0c4266490719b435f83d54f9361516e256cf3626fb36a5592bf6b006439a",
+  "startHeight": 4762739,
+  "profile": "177555209048140fca40c6e835b9d839a2ca767ff4b1db1b68df7623e6c98edc"
+}

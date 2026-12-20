@@ -1,0 +1,19 @@
+{
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "src/**",
+      "zingo/*.mjs",
+      "zingo/overlay/public/*.cjs",
+      "integrations/**",
+      "cli/**",
+      "tests/**",
+      "*.ts",
+      "package.json",
+      "*.html"
+    ]
+  },
+  "formatter": { "enabled": true, "indentStyle": "space", "lineWidth": 105 },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
+  "javascript": { "formatter": { "quoteStyle": "single", "trailingCommas": "all" } }
+}

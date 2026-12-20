@@ -1,0 +1,28 @@
+[package]
+name = "pv-scan"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.91"
+publish = false
+description = "Read-only Zcash testnet Ironwood scanner for PredictionVault"
+
+[dependencies]
+anyhow = "1"
+getrandom = "0.4"
+hex = "0.4"
+orchard = { version = "0.17", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+tonic = { version = "0.14", features = ["tls-webpki-roots", "tls-ring"] }
+zcash_address = "0.15.1"
+zcash_client_backend = { version = "0.26", default-features = false, features = ["orchard", "lightwalletd-tonic-transport", "lightwalletd-tonic-tls-webpki-roots"] }
+zcash_note_encryption = "0.5.1"
+zcash_primitives = { version = "0.32.1", default-features = false, features = ["std"] }
+zcash_protocol = "0.12.1"
+
+[profile.dev]
+debug = 0
+[profile.release]
+strip = true

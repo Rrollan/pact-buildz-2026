@@ -1,0 +1,52 @@
+{
+  "name": "prediction-vault",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A local-first commit-reveal archive with an independent Zcash testnet reader",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "connected": "npm run scanner && npm start",
+    "start": "npm run build && npm run serve",
+    "serve": "node --disable-warning=ExperimentalWarning src/server/main.ts",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.ts integrations/*.test.mjs zingo/review.test.mjs",
+    "test:browser": "playwright test",
+    "test:wallet": "cargo build --locked --manifest-path tests/wallet/Cargo.toml && node tests/wallet/check-records.ts && PV_WALLET_QA=1 playwright test tests/browser/qr.spec.ts",
+    "scanner": "cargo build --release --locked --manifest-path scanner/Cargo.toml",
+    "verify": "node --disable-warning=ExperimentalWarning cli/verify.ts",
+    "profile": "node --disable-warning=ExperimentalWarning cli/profile.ts",
+    "test:zingo": "node --test zingo/review.test.mjs",
+    "preflight": "node --disable-warning=ExperimentalWarning cli/preflight.ts",
+    "measure": "node --disable-warning=ExperimentalWarning tests/measure.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "5.3.1",
+    "@fontsource-variable/nunito": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "lucide-react": "1.94.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/pngjs": "6.0.5",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "jsqr": "1.4.0",
+    "pngjs": "7.0.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "zcashname-sdk": "0.19.0"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "commit": "43054bc10e879aa3115f47ae9502ac3ea3efd48d",
+  "label": "original",
+  "siteCurlExit": 7,
+  "readerExit": 0,
+  "verifiedAt": "2026-12-19T21:28:34.435Z",
+  "mode": "live",
+  "profile": "177555209048140fca40c6e835b9d839a2ca767ff4b1db1b68df7623e6c98edc",
+  "pinned": true,
+  "verified": true,
+  "chain": {
+    "from": 4762739,
+    "to": 4763705,
+    "blocks": 967,
+    "hash": "00000128ccb36cba9b48d2e91385e9bdde12a837da1be210425cd6fe57256a38",
+    "source": "https://testnet.zec.rocks:443",
+    "tipTime": "2026-12-19T21:27:39Z"
+  },
+  "author": true,
+  "content": true,
+  "onTime": true,
+  "complete": true,
+  "series": true,
+  "listConsistent": true,
+  "expected": "505d0627ca1ffd7d365d2905190385af07815b20230dd5ae825e86c0a3b6baaa",
+  "computed": "505d0627ca1ffd7d365d2905190385af07815b20230dd5ae825e86c0a3b6baaa",
+  "reason": "The signed prediction matches the record mined before its deadline.",
+  "notesIgnored": 0,
+  "records": [
+    {
+      "number": "1",
+      "deadline": "2026-12-19T15:18:00Z",
+      "digest": "505d0627ca1ffd7d365d2905190385af07815b20230dd5ae825e86c0a3b6baaa",
+      "height": 4762768,
+      "blockHash": "0000129ca77fb338ae76d61de41bf93ba5f9141bcdcc51102aab473e3013e986",
+      "blockTime": "2026-12-19T15:03:46Z",
+      "timing": "early",
+      "duplicates": 0,
+      "conflicts": 0,
+      "disclosure": "provided"
+    },
+    {
+      "number": "2",
+      "deadline": "2026-12-19T15:46:00Z",
+      "digest": "269f554a57a202547c082f35dd3fc75f2850fd099e79eae35a3e0093110b7ce8",
+      "height": 4762832,
+      "blockHash": "0000081254e647d27fb8640da85b559f78eeba8c9f681bc16836a49f803212a2",
+      "blockTime": "2026-12-19T15:31:08Z",
+      "timing": "early",
+      "duplicates": 0,
+      "conflicts": 0,
+      "disclosure": "not provided"
+    }
+  ],
+  "comparison": {
+    "matches": true,
+    "missing": []
+  },
+  "errors": [],
+  "inclusion": {
+    "txid": "c4fae67b028f4eab40e0756b69a547fb93e552ff4b52bef8b82c4853e8254140",
+    "output": 1,
+    "height": 4762768,
+    "hash": "0000129ca77fb338ae76d61de41bf93ba5f9141bcdcc51102aab473e3013e986",
+    "time": 1797692626
+  }
+}

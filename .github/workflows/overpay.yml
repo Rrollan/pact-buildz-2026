@@ -1,0 +1,32 @@
+name: Overpay account check
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: Confirm the service that issued this buyer token
+        required: true
+        type: choice
+        default: 'off'
+        options:
+          - 'off'
+          - 'overpay.com'
+
+permissions:
+  contents: read
+
+jobs:
+  account:
+    if: github.repository == 'Rrollan/pact-buildz-2026' && github.ref == 'refs/heads/submission' && inputs.provider == 'overpay.com'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: integrations
+      - name: Verify the buyer token without reading account details or placing orders
+        env:
+          OVERPAY_PROVIDER: ${{ inputs.provider }}
+          OVERPAY_API_KEY: ${{ secrets.OVERPAY_API_KEY || secrets.OVERPAY_TOKEN }}
+        run: node integrations/overpay.mjs

@@ -1,0 +1,27 @@
+@import "./preview/buttons.css" layer(vault);
+@import "./styles/base.css" layer(vault);
+@import "./styles/chrome.css" layer(vault);
+@import "./styles/compose.css" layer(vault);
+@import "./styles/ledger.css" layer(vault);
+@import "./styles/verify.css" layer(vault);
+@import "./styles/responsive.css" layer(vault);
+@import "./styles/reader.css" layer(vault);
+@import "./styles/paper.css" layer(vault);
+@import "./styles/publication.css" layer(vault);
+@import "./styles/story.css" layer(vault);
+@import "./styles/blocks.css" layer(vault);
+
+/* Unlayered user preferences override all component motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+  button:active:enabled,
+  .main-cta:hover:not(:disabled) svg:last-child {
+    transform: none;
+  }
+}

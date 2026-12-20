@@ -1,0 +1,14 @@
+{
+  "format": "PV1",
+  "network": "testnet",
+  "profile": "177555209048140fca40c6e835b9d839a2ca767ff4b1db1b68df7623e6c98edc",
+  "number": "1",
+  "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+  "deadline": "2026-12-19T15:18:00Z",
+  "asset": "BTC",
+  "currency": "USD",
+  "comparison": "gte",
+  "cents": "10000000",
+  "comment": "",
+  "salt": "833746d77546ff483495c1ffae815b964bb7234c68cb4d737bf1f31256096c5c"
+}

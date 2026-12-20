@@ -1,0 +1,551 @@
+.ledger {
+  width: 100%;
+  container: ledger / inline-size;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ledger .title-row,
+.ledger .ledger-info,
+.ledger .ledger-foot,
+.ledger .actions,
+.ledger .empty-filter,
+.ledger .record-id {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.ledger .title-row {
+  gap: 16px 24px;
+  margin-bottom: clamp(18px, 3vw, 32px);
+}
+.ledger .title-row h1 {
+  margin-bottom: 0;
+}
+.ledger :is(.actions, .record-id) {
+  min-width: 0;
+  max-width: 100%;
+}
+.ledger .actions {
+  justify-content: flex-start;
+}
+.ledger :is(.button, .link, .filter) {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.35;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+.ledger .button {
+  min-height: 50px;
+  padding: 10px 18px;
+}
+.ledger .ledger-info {
+  border-top: 1px dashed var(--line);
+  padding-top: 12px;
+}
+.ledger .ledger-info strong {
+  font: 550 clamp(1.35rem, 2vw, 1.6rem) / 1.25 var(--display);
+  letter-spacing: -0.025em;
+}
+.ledger .ledger-info p {
+  width: 100%;
+  max-width: 60ch;
+  margin-bottom: 4px;
+}
+.ledger .empty {
+  border-block: 1px dashed var(--line);
+  padding-block: clamp(22px, 3vw, 36px);
+}
+.ledger .empty .stationery {
+  width: min(78%, 290px);
+  margin: 0 0 1rem;
+}
+@container ledger (width > 36rem) {
+  .ledger .empty .stationery {
+    float: right;
+    width: min(34%, 18rem);
+    margin: 0 5% 0 4%;
+  }
+  .ledger .empty {
+    display: flow-root;
+  }
+}
+.ledger .empty h2 {
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.ledger .empty p {
+  max-width: 48ch;
+  margin: 10px 0 20px;
+}
+.ledger .empty-filter {
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+}
+.ledger > .match {
+  margin-top: 12px;
+}
+.ledger .filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--blue);
+  padding: 6px 0;
+  margin-bottom: 8px;
+}
+.ledger .filter > span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  height: 20px;
+  width: 20px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  color: inherit;
+}
+.ledger :where(.filter)[aria-pressed="true"] > span {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.ledger .ledger-line {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 5.5rem minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.7fr) 20px;
+  grid-template-areas: "number content time state arrow";
+  align-items: center;
+  gap: 4px 16px;
+  padding: 18px 0;
+  min-height: 84px;
+  text-align: left;
+  border-block-start: 1px solid var(--line);
+  color: var(--ink);
+}
+.ledger .ledger-line:last-child {
+  border-block-end: 1px dashed var(--line);
+}
+.ledger .ledger-line:hover,
+.ledger .ledger-line:focus-visible {
+  background-color: rgb(18 61 152 / 5%);
+}
+.ledger .index {
+  grid-area: number;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.ledger .entry-content {
+  grid-area: content;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.ledger .entry-content .statement {
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+  font-size: 1.125rem;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.ledger .record-deadline {
+  display: block;
+  grid-area: time;
+  font-size: 1rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.ledger .record-deadline .dates {
+  display: inline;
+}
+.ledger .deadline-label,
+.ledger .dates span {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.ledger .dates span {
+  display: block;
+  margin-top: 2px;
+}
+.ledger .entry-state {
+  grid-area: state;
+  text-align: right;
+  line-height: 1.35;
+  min-width: 0;
+}
+.ledger .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  font-weight: 570;
+  color: var(--muted);
+}
+.ledger .badge:is([data-state="Revealed"], [data-state="Checked here"]) {
+  color: var(--green);
+}
+.ledger .badge[data-state="Due"] {
+  color: var(--blue);
+}
+.ledger .badge.bad {
+  color: var(--red);
+}
+.ledger .block-ref {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.ledger .row-arrow {
+  grid-area: arrow;
+  color: var(--blue);
+}
+.ledger .ledger-foot {
+  margin-top: 14px;
+}
+.ledger .scan-summary {
+  display: grid;
+  gap: 2px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* The next action always precedes the receipt in reading and tab order. */
+.detail-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20.5rem), 1fr));
+  gap: 20px clamp(22px, 4vw, 40px);
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.detail-body > div {
+  min-width: 0;
+}
+.detail-body :is(button, summary, [tabindex="-1"]) {
+  scroll-margin-block: 6rem 16px;
+}
+.detail-body h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+.detail-body :is(p, .match, .notice) {
+  font-size: 1rem;
+}
+.detail-body .record-main .statement {
+  margin: 12px 0;
+  font-size: clamp(1.55rem, 2.2vw, 2rem);
+  font-variant-numeric: tabular-nums;
+}
+.record-main .comment {
+  margin: 12px 0;
+  line-height: 1.42;
+}
+.record-main .record-timer,
+.record-main .record-writing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.record-main .reveal-panel,
+.record-main .wait {
+  border-top: 1px dashed var(--line);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.record-main .reveal-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.reveal-panel .button {
+  width: 100%;
+}
+.reveal-panel p + :is(.file-picker, .button) {
+  margin-top: 10px;
+}
+.reveal-panel .link {
+  justify-self: center;
+}
+.record-main .wait {
+  margin-bottom: 16px;
+}
+.wait .pending-age {
+  margin-bottom: 8px;
+  font-size: 0.875rem;
+}
+.payment img {
+  image-rendering: pixelated;
+  margin: 0 auto 16px;
+}
+.wait .payment p {
+  margin-top: 10px;
+}
+.detail-body .hash {
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  white-space: normal;
+}
+.detail-body .record-id {
+  margin-top: 14px;
+  border-block: 1px dashed var(--line);
+  padding-block: 8px;
+  gap: 0 12px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.record-receipt summary {
+  padding: 12px 0;
+  color: var(--blue);
+  font-weight: 600;
+  min-height: 44px;
+}
+.record-receipt .pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  font-size: 0.875rem;
+  margin: 4px 0;
+}
+.record-receipt .pairs dd {
+  justify-self: start;
+  text-align: start;
+  margin-bottom: 10px;
+}
+.record-receipt .link {
+  display: flex;
+}
+
+@container ledger (min-width: 48rem) {
+  .receipt-side {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+  }
+}
+@container ledger (max-width: 50rem) {
+  .ledger .ledger-line {
+    grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 0.62fr) 20px;
+    grid-template-areas:
+      "number content state arrow"
+      "number time state arrow";
+    gap: 5px 10px;
+  }
+  .ledger .item .index {
+    align-self: start;
+  }
+}
+@container ledger (max-width: 31rem) {
+  .ledger .ledger-line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) 20px;
+    grid-template-areas:
+      "number state arrow"
+      "content content arrow"
+      "time time arrow";
+    gap: 7px 8px;
+    padding-block: 16px;
+  }
+  .ledger .title-row .actions,
+  .ledger .title-row .button,
+  .ledger .empty .button {
+    width: 100%;
+  }
+}
+@container ledger (max-width: 18rem) {
+  .ledger .deadline-label {
+    display: block;
+  }
+  .ledger .ledger-line {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-areas:
+      "number arrow"
+      "state arrow"
+      "content content"
+      "time time";
+  }
+  .ledger .entry-state {
+    text-align: left;
+  }
+  .ledger .button {
+    padding-inline: 10px;
+  }
+}
+.ledger .empty {
+  background: #e2f6ed;
+  border: none;
+  padding: clamp(18px, 3vw, 38px);
+  border-radius: 24px;
+}
+
+.ledger .ledger-foot:not(:has(> *)) {
+  display: none;
+}
+.ledger:has(.empty) .title-row {
+  margin: 0 0 16px;
+}
+.ledger .empty .stationery {
+  width: min(78%, 290px);
+}
+@container ledger (width <= 36rem) {
+  .ledger:has(.empty) .title-row {
+    justify-content: center;
+  }
+  .ledger .empty {
+    text-align: center;
+  }
+  .ledger .empty .stationery {
+    margin: 0 auto 20px;
+  }
+}
+.receipt-side .paper {
+  background: #fff2cd;
+  padding: 14px;
+  border-radius: 22px;
+}
+.ledger[data-local="true"] .item {
+  border: 0;
+  border-radius: 20px;
+  background: #def6e9;
+  margin-top: 12px;
+  padding: 16px;
+}
+.ledger[data-local="true"] .item:hover {
+  background: #caefdf;
+}
+.ledger[data-local="true"] .ledger-info:has(> :where(.sr-only:only-child)) {
+  border: 0;
+  padding: 0;
+}
+.ledger[data-local="true"] .index img {
+  margin: auto;
+}
+.ledger[data-local="true"] .entry-state {
+  color: var(--ink);
+}
+.ledger[data-local="true"] .entry-state:has([data-state="Sealed"]) {
+  display: none;
+}
+.ledger[data-local="true"] .ledger-foot .link {
+  color: var(--ink);
+  font-weight: 500;
+}
+.detail-body .match {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-family: var(--display);
+  font-weight: 750;
+}
+.detail-body .reveal-panel {
+  border: 0;
+  padding: 0;
+}
+.detail-body .record-deadline .dates {
+  display: inline;
+}
+.detail-body .record-deadline {
+  line-height: 1.6;
+}
+@container ledger (width < 32rem) {
+  .ledger[data-local="true"] .ledger-line {
+    grid-template-columns: minmax(0, 1fr) 22px;
+    grid-template-areas: "content arrow" "time arrow" "state arrow";
+    gap: 6px;
+  }
+  .ledger[data-local="true"] .item .index {
+    display: none;
+  }
+  .ledger[data-local="true"] .entry-state {
+    text-align: left;
+  }
+  .ledger[data-local="true"] .item .record-deadline {
+    font-size: 0.95rem;
+  }
+}
+.receipt-side[data-ready="true"] .paper:has(.stamp-sealed) {
+  background: #fff1c8;
+}
+.receipt-side[data-ready="true"] .stamp-sealed {
+  background-image: url("/art/rise.svg");
+}
+.ledger[data-local="true"] .ledger-info:has(.ledger-progress) {
+  border: 0;
+  padding: 0;
+  justify-content: flex-start;
+  gap: 12px;
+}
+.ledger-progress {
+  stroke-width: 6;
+  flex: none;
+}
+.ledger[data-local="true"] .item[data-phase] {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3cqi, 24px);
+  background: #e9edff;
+  padding: clamp(12px, 3cqi, 24px);
+}
+.ledger[data-local="true"] .item:is([data-phase="Due"], [data-phase="Overdue"]) {
+  background: #fff1c8;
+}
+.ledger[data-local="true"] .item[data-phase="Revealed"] {
+  background: #def6e9;
+}
+.ledger .item[data-phase] > img {
+  width: clamp(58px, 22cqi, 110px);
+  height: auto;
+  aspect-ratio: 1.38;
+  object-fit: contain;
+  flex: none;
+}
+.ledger .item[data-phase]:hover {
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+.local-copy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+  line-height: 1.4;
+}
+.ledger .local-copy strong {
+  font: 820 clamp(1.18rem, 3.1cqi, 1.44rem) / 1.18 var(--display);
+  text-wrap: balance;
+}
+.ledger .local-copy .statement {
+  text-wrap: wrap;
+  font: inherit;
+  margin: 0;
+}
+.local-copy time {
+  color: #4b494e;
+  font-size: 0.96rem;
+}
+.local-outcome {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--green);
+  font-weight: 600;
+}
+.ledger .item[data-phase] .row-arrow {
+  margin-left: auto;
+  flex: none;
+}
+@container ledger (width < 15rem) {
+  .ledger[data-local="true"] .item[data-phase] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-areas: "picture arrow" "copy copy";
+  }
+  .local-copy {
+    grid-area: copy;
+  }
+}

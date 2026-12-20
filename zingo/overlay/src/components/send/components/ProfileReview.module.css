@@ -1,0 +1,139 @@
+.dialog {
+  box-sizing: border-box;
+  background: var(--bg-surface);
+  color: var(--fg-default);
+  border: 1px solid var(--border-muted);
+  width: min(980px, 95vw);
+  max-height: 96vh;
+  margin: auto;
+  padding: 20px 32px 24px;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  font: 400 16px/1.45 var(--font-sans);
+  user-select: text;
+}
+.dialog::backdrop {
+  background: var(--bg-scrim);
+}
+.top,
+.buttons,
+.load,
+.profile,
+.problem,
+.dialog .consent {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.top {
+  color: var(--fg-muted);
+  border-bottom: 1px solid var(--border-muted);
+  padding-bottom: 8px;
+}
+.top strong {
+  color: var(--fg-default);
+  margin-right: auto;
+}
+.dialog h1 {
+  font: 600 30px/1.15 var(--font-sans);
+  color: var(--fg-default);
+  margin: 17px 0;
+}
+.dialog p {
+  margin: 10px 0;
+  color: var(--fg-option-icon);
+  line-height: 1.45;
+  max-width: 100%;
+}
+.dialog label {
+  display: block;
+  font-weight: 550;
+}
+.dialog textarea,
+.dialog input:not([type="checkbox"]):not([hidden]) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  font: 500 16px/1.4 monospace;
+  background: var(--bg-canvas);
+  color: var(--fg-default);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-sm);
+  user-select: text;
+}
+.dialog textarea {
+  resize: vertical;
+  height: 70px;
+}
+.buttons {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+.buttons button:first-child {
+  margin-right: auto;
+}
+.dialog .consent {
+  cursor: pointer;
+  min-height: 44px;
+  gap: 10px;
+}
+.consent input {
+  height: 20px;
+  width: 20px;
+  accent-color: var(--bg-accent);
+}
+.load {
+  margin: 18px 0;
+}
+.profile b {
+  font-size: 22px;
+  overflow-wrap: anywhere;
+}
+.profile span,
+.finished {
+  color: var(--fg-scan-pending);
+  font-weight: 600;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.pair > div {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-muted);
+  border-radius: var(--radius-md);
+  padding: 15px;
+}
+.pair time {
+  display: block;
+  color: var(--fg-option-icon);
+  font-size: 15px;
+}
+.pair code {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 500 16px/1.42 monospace;
+  margin-top: 8px;
+}
+.dialog .warning,
+.dialog .problem {
+  color: var(--fg-warning);
+}
+.dialog .problem {
+  background: var(--bg-warning);
+  padding: 18px;
+  border-radius: var(--radius-md);
+}
+@media (max-width: 760px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .dialog {
+    padding: 16px;
+  }
+}

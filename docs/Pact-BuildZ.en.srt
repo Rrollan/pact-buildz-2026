@@ -1,0 +1,176 @@
+1
+00:00:00,450 --> 00:00:04,185
+A blogger says Bitcoin would reach a
+hundred thousand dollars.
+
+2
+00:00:04,185 --> 00:00:06,775
+Could you spot a change after the deadline?
+
+3
+00:00:07,425 --> 00:00:09,648
+Pact finds two signed forecasts.
+
+4
+00:00:09,648 --> 00:00:12,775
+We left the second one out of this demo
+post.
+
+5
+00:00:13,425 --> 00:00:16,970
+Add just one cent to the copy. Look at that
+last digit.
+
+6
+00:00:16,970 --> 00:00:21,675
+The original signature still checks out,
+but the new price doesn't match.
+
+7
+00:00:22,325 --> 00:00:26,369
+Restore the post. We can recover the
+missing number, even though
+
+8
+00:00:26,369 --> 00:00:28,075
+its price is still private.
+
+9
+00:00:28,725 --> 00:00:33,608
+Now I'll make my own forecast. This is
+local practice, so no money moves.
+
+10
+00:00:33,608 --> 00:00:36,350
+I'll pick Ether and set a short deadline.
+
+11
+00:00:37,000 --> 00:00:41,171
+As the author, I can see my price. Switch
+to the reader, and all
+
+12
+00:00:41,171 --> 00:00:42,800
+they see is the deadline.
+
+13
+00:00:43,450 --> 00:00:47,361
+I'll save my private file and reopen it.
+Pact checks that I've
+
+14
+00:00:47,361 --> 00:00:50,200
+got the right one before it lets me
+continue.
+
+15
+00:00:50,850 --> 00:00:54,822
+The clock is running. Until the deadline,
+even I can't reveal
+
+16
+00:00:54,822 --> 00:00:56,775
+this forecast through the app.
+
+17
+00:00:57,425 --> 00:01:02,459
+While we wait, let's check the real Zcash
+evidence behind Beacon's example.
+
+18
+00:01:02,459 --> 00:01:06,150
+These two records came from shielded
+testnet transfers.
+
+19
+00:01:06,800 --> 00:01:11,475
+This is a saved receipt. I'll ask a live
+node for both transactions,
+
+20
+00:01:11,475 --> 00:01:13,400
+without connecting a wallet.
+
+21
+00:01:15,050 --> 00:01:19,355
+There they are. Pact checks both block
+hashes and the corresponding
+
+22
+00:01:19,355 --> 00:01:21,475
+actions in the full transactions.
+
+23
+00:01:22,125 --> 00:01:26,499
+That confirms the public locations. Reading
+the private messages
+
+24
+00:01:26,499 --> 00:01:31,625
+independently requires the incoming viewing
+key for this dedicated account.
+
+25
+00:01:32,275 --> 00:01:36,228
+The author signed a commitment. The price,
+a private note, and
+
+26
+00:01:36,228 --> 00:01:38,905
+a random secret stayed out of the message.
+
+27
+00:01:38,905 --> 00:01:41,200
+Changing the price breaks the match.
+
+28
+00:01:41,850 --> 00:01:45,673
+There's a separate handoff to Zingo. This
+signed request lets
+
+29
+00:01:45,673 --> 00:01:48,931
+the patched wallet check a recipient before
+payment.
+
+30
+00:01:48,931 --> 00:01:51,250
+It never changes the forecast result.
+
+31
+00:01:51,900 --> 00:01:56,300
+Back in my journal, the alarm clock means
+the deadline has passed.
+
+32
+00:01:56,300 --> 00:01:58,100
+I'll open the file I saved.
+
+33
+00:01:58,750 --> 00:02:03,027
+Here's my private preview. I still decide
+whether to reveal it.
+
+34
+00:02:03,027 --> 00:02:06,150
+Now I can download a separate, shareable
+copy.
+
+35
+00:02:06,800 --> 00:02:11,226
+Let's check that copy against my local
+record. The price matches.
+
+36
+00:02:11,226 --> 00:02:13,950
+The private recovery file stays with me.
+
+37
+00:02:14,600 --> 00:02:19,222
+Pact answers two questions. Did the
+forecast change? Is a record missing?
+
+38
+00:02:19,222 --> 00:02:23,275
+Whether the market prediction came true is
+a different question.

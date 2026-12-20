@@ -1,0 +1,92 @@
+.stationery {
+  display: block;
+  height: auto;
+  pointer-events: none;
+  color: var(--ink);
+}
+.paper .stationery {
+  width: clamp(60px, 6vw, 96px);
+  flex: none;
+}
+@media (max-width: 900px) {
+  .paper .stationery {
+    width: 44px;
+  }
+}
+.paper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--green);
+}
+.paper figcaption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.125rem 0.8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 0.875rem;
+  color: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.paper .stationery + figcaption {
+  flex: 1;
+}
+.paper figcaption > :first-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+.paper figcaption strong {
+  color: var(--ink);
+}
+.paper .stamp {
+  width: clamp(64px, 7vw, 84px);
+  flex: none;
+  pointer-events: none;
+  animation: place-stamp 220ms ease-out;
+}
+.paper .stamp + figcaption {
+  flex: 1 1 8rem;
+  display: grid;
+  justify-items: start;
+}
+.paper .stamp + figcaption strong {
+  font-size: 1rem;
+}
+@keyframes place-stamp {
+  from {
+    transform: translateY(3px) rotate(-4deg);
+  }
+}
+.receipt-side .paper:has(.stamp) {
+  justify-content: center;
+  background: #e9edff;
+  gap: 8px;
+}
+.receipt-side .paper:has(.stamp-open) {
+  background: #e0f7ef;
+}
+.receipt-side .paper .stamp {
+  width: min(76%, 240px);
+  aspect-ratio: 1.5;
+}
+.receipt-side .paper .stamp + figcaption {
+  flex-basis: 100%;
+  display: block;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  .receipt-side .paper .stamp {
+    width: clamp(96px, 26vw, 156px);
+  }
+  .receipt-side .paper .stamp + figcaption {
+    flex: 1 1 7rem;
+    text-align: left;
+  }
+}

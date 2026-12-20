@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none">
+  <g fill="#ff661f">
+    <path d="M108 134q6-22 24-20c17-14 52-5 50 16l-8 11-49 1Z"/>
+    <path d="M337 130q6-22 24-21c16-13 50-3 49 18l-9 13-53-3Z"/>
+  </g>
+  <g fill="#292529">
+    <path d="M128 129c-4-7-21-4-22 6-1 25 8 29 15 26 4-2 5-6 6-9 1 19 19 19 21 0 5 16 22 14 21-4-1-28-24-29-41-19Z"/>
+    <path d="M349 132c1-12 14-14 22-10 19-7 39-5 42 14 3 21-11 26-18 12 1 17-19 21-21 3-2 16-21 14-25-19Z"/>
+  </g>
+  <g transform="translate(72 375) scale(.86) rotate(-14)">
+    <path fill="#ff86a4" d="M-11-46c-5-47 58-43 43 9 34-33 67 16 24 32 45 11 23 63-16 42 10 48-43 54-47 11-31 38-69-6-33-34-49-2-41-57 5-44-31-33 10-58 24-16Z"/>
+    <path fill="#fff1bb" d="M33 0c0 43-64 44-64 1s64-42 64-1"/>
+    <g fill="#282429"><ellipse cx="-9" cy="-3" rx="2.7" ry="4.4"/><ellipse cx="13" cy="-3" rx="2.7" ry="4.4"/></g>
+    <path stroke="#282429" stroke-width="3" stroke-linecap="round" d="M-5 6q7 9 14 0"/>
+  </g>
+  <path stroke="#282429" stroke-width="5" stroke-linecap="round" d="M492 393q8 24-10 38l-14 1m67-42q4 25 30 31l-2-10"/>
+  <path fill="#4871ff" d="M480 292c11-35 29-64 65-52 27 9 26 40 32 70 7 38 38 90-34 96-70 7-144-4-108-50Z"/>
+  <ellipse fill="#292529" cx="543" cy="288" rx="4.3" ry="7.5" transform="rotate(12 543 288)"/>
+  <path d="M511 312q12 16 25-2m-23 48q-20 30-45-7" stroke="#292529" stroke-width="5" stroke-linecap="round"/>
+  <path stroke="#282429" stroke-width="14" stroke-linecap="round" d="M467 310l-24 54"/>
+  <path stroke="#282429" stroke-width="11" fill="#bfe8ff" d="M527 276a45 46 0 1 1-90 0 45 46 0 1 1 90 0Z"/>
+  <ellipse fill="white" cx="484" cy="278" rx="26" ry="28"/>
+  <ellipse fill="#282429" cx="473" cy="277" rx="13" ry="18"/>
+  <circle fill="white" cx="470" cy="269" r="4"/>
+  <path stroke="#292529" stroke-linecap="round" stroke-width="10" d="m453 328 13 6m-17 3 13 6m-17 3 12 6"/>
+  <path stroke="#292529" stroke-width="5" stroke-linecap="round" d="M564 354q-3 26 23 30l-6 5m6-5-3-7"/>
+  <path fill="#fff8d6" d="M211 370q3 28 29 32-26 5-29 33-4-28-28-33 24-4 28-32"/>
+</svg>

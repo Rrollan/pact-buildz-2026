@@ -1,0 +1,12 @@
+{
+  "component": "product-public-private",
+  "variant": "product-public-private",
+  "libraryVersion": "1.3.1",
+  "sha256": {
+    "index.html": "a1b9b30681d2135a48b3cd643ebbc8aab05b9aae426ed0d4b297ea7e33c3348b",
+    "buttons.css": "8f8f27315b4495bfcd30d595772c1f0d701e2099a2c9103dc7e54c67969ff76c",
+    "buttons.js": "a294247908e376212eb80287e0539caf2c88799631d405de7853791d1d126e35",
+    "example.js": "e11ec110e548581564a24183cd885091e0b70743e8f57ef9eeddad5a9134bd87",
+    "LICENSE": "d91e2c0c2a0eefdea22e801c5e9e559ac874f16479c65053073c6290bc73261b"
+  }
+}

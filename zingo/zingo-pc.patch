@@ -1,0 +1,277 @@
+diff --git a/public/electron.js b/public/electron.js
+index d931c8d..f9b86b9 100644
+--- a/public/electron.js
++++ b/public/electron.js
+@@ -61,6 +61,13 @@ const {
+ const os = require("os");
+ const path = require("path");
+ const fs = require("fs");
++// A separate, seedless review launch uses the production bundle and a fresh
++// profile. It never installs protocol handlers or prefetches a mainnet registry.
++const pvIsolated = !app.isPackaged && process.argv.includes("--pv-testnet-review");
++if (pvIsolated) {
++  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "zingo-pv-"));
++  for (const key of ["appData", "userData", "sessionData", "logs"]) app.setPath(key, dir);
++}
+ const settings = require("electron-settings");
+ const storage = require("electron-json-storage");
+ const { createServerRegistry } = require("./serverRegistry");
+@@ -71,11 +78,18 @@ const { deriveWalletFingerprint, recordKeyForBucket, isV2, encryptV2, decryptV2
+ const { appOriginFor, isTrustedSender: isTrustedSenderFrom, guardIpcHandle } = require("./ipcSender");
+
+ const STORAGE_KEY = "wallets";
+-const isDev = !app.isPackaged;
++const isDev = !app.isPackaged && !pvIsolated;
+
+ const APP_ORIGIN = appOriginFor(isDev);
+ // Before any handler registers, so none slips past it.
+ guardIpcHandle(ipcMain, APP_ORIGIN);
++// No wallet, settings, file, shell or signing calls in a review-only launch.
++if (pvIsolated) {
++  const register = ipcMain.handle.bind(ipcMain);
++  ipcMain.handle = (channel, handler) => {
++    if (channel === "zns:review-profile") register(channel, handler);
++  };
++}
+ const isTrustedSender = (event) => isTrustedSenderFrom(event, APP_ORIGIN);
+
+ // Is the main process's event loop the thing that stalls?
+@@ -936,6 +950,21 @@ function getZnsClient(chain) {
+   return client;
+ }
+
++// Fresh private testnet lookup. It deliberately bypasses both alias caches.
++// The main process owns the decision, the independent pin and the second lookup.
++const { createReview } = require("./pvReview.cjs");
++const pvWindows = new WeakMap();
++ipcMain.handle("zns:review-profile", async (event, input) => {
++  let review = pvWindows.get(event.sender);
++  if (!review) {
++    review = createReview({
++      parse: async (address) => JSON.parse(await requireNative("parse_address").parse_address(address)),
++    });
++    pvWindows.set(event.sender, review);
++  }
++  return review(input);
++});
++
+ ipcMain.handle("zns:resolve", async (_e, name, chain) => {
+   if (typeof name !== "string" || !/^[a-z0-9]{1,62}$/.test(name)) {
+     return { ok: false, reason: "invalid-name" };
+@@ -2493,6 +2522,7 @@ function createWindow() {
+       sandbox: true,
+       nodeIntegrationInWorker: false,
+       preload: path.join(__dirname, "preload.js"),
++      additionalArguments: pvIsolated ? ["--pv-review-only"] : [],
+       // A minimized wallet has to keep syncing, and by default Chromium will
+       // not let it. Once the window is out of sight it throttles the page's
+       // timers, and the renderer's five-second work cycle — the sync poll, the
+@@ -3057,7 +3087,7 @@ app.whenReady().then(async () => {
+   // - Windows/Linux packaged: the installer registers it, but calling this too doesn't hurt.
+   // - Dev mode on any platform: needed because electron-builder hasn't run.
+   const isInSandbox = process.mas || !!process.env.FLATPAK_ID;
+-  if (!isInSandbox) {
++  if (!pvIsolated && !isInSandbox) {
+     if (process.defaultApp) {
+       // Dev mode on Windows/Linux: register so URIs reach this instance via second-instance.
+       // Skipped on macOS: cold-start doesn't work in dev anyway, and registering here would
+@@ -3088,7 +3118,7 @@ app.whenReady().then(async () => {
+   // LoadingScreen asks, the request has usually already landed, so `auto` costs
+   // the launch nothing. Testnet is fetched on demand — far rarer, and no reason
+   // to spend a second clearnet request on every launch.
+-  serverRegistry.load("main");
++  if (!pvIsolated) serverRegistry.load("main");
+
+   if (isDev) {
+     try {
+diff --git a/public/preload.js b/public/preload.js
+index 3686b23..c603466 100644
+--- a/public/preload.js
++++ b/public/preload.js
+@@ -164,6 +164,7 @@ const ALLOWED_INVOKE = new Set([
+   "import:scan",
+   "import:apply",
+   "zns:resolve",
++  "zns:review-profile",
+   "servers:fetchList",
+   "fiat:fetch",
+   "save-png",
+@@ -186,6 +187,7 @@ const ALLOWED_INVOKE = new Set([
+
+ contextBridge.exposeInMainWorld("electronAPI", {
+   native: nativeForRenderer,
++  pvReviewOnly: process.argv.includes("--pv-review-only"),
+   isSandboxed: process.platform === "darwin" && process.mas === true,
+   // Flatpak, sandboxed too: Import Data is offered there as on the Mac App Store.
+   isFlatpak: !!(process.env && process.env.FLATPAK_ID),
+diff --git a/src/components/loadingScreen/StartupView.tsx b/src/components/loadingScreen/StartupView.tsx
+index d57e3fe..66490e4 100644
+--- a/src/components/loadingScreen/StartupView.tsx
++++ b/src/components/loadingScreen/StartupView.tsx
+@@ -10,6 +10,7 @@ import { useCopy } from "../common/useCopy";
+ import AlertBanner from "../ui/AlertBanner";
+ import Avatar from "../ui/Avatar";
+ import FullScreen from "../ui/FullScreen";
++import ProfileReview from "../send/components/ProfileReview";
+ import Button from "../ui/Button";
+ import { DetailList, DetailRow } from "../ui/DetailList";
+ import Icon from "../ui/Icon";
+@@ -39,7 +40,7 @@ export const startupStepOf = (raw: string): StartupStep => {
+
+ type StartupViewProps =
+   | { kind: "loading"; wallet: WalletType | null; step: string; stalled: boolean }
+-  | { kind: "empty" }
++  | { kind: "empty"; reviewOnly?: boolean }
+   | { kind: "fatal"; step: string; detail: string };
+
+ const serverName = (uri: string): string => uri.replace(/^[a-z]+:\/\//i, "");
+@@ -62,15 +63,22 @@ const StartupView = (props: StartupViewProps) => {
+           Z
+         </span>
+         <h1 className={styles.title}>{t("startup.empty-title")}</h1>
+-        <p className={styles.text}>{t("startup.empty-text")}</p>
+-        <div className={styles.actions}>
+-          <Button variant="primary" icon={PlusIcon} onClick={() => add("new")}>
+-            {t("startup.create")}
+-          </Button>
+-          <Button variant="secondary" onClick={() => add("seed")}>
+-            {t("startup.restore")}
+-          </Button>
+-        </div>
++        {props.reviewOnly ? (
++          <div className={styles.version}>Zingo PC v{APP_VERSION} · Zcash testnet</div>
++        ) : (
++          <>
++            <p className={styles.text}>{t("startup.empty-text")}</p>
++            <div className={styles.actions}>
++              <Button variant="primary" icon={PlusIcon} onClick={() => add("new")}>
++                {t("startup.create")}
++              </Button>
++              <Button variant="secondary" onClick={() => add("seed")}>
++                {t("startup.restore")}
++              </Button>
++            </div>
++          </>
++        )}
++        <ProfileReview />
+       </FullScreen>
+     );
+   }
+diff --git a/src/components/send/components/ToAddrBox.tsx b/src/components/send/components/ToAddrBox.tsx
+index d0351cf..a1685cb 100644
+--- a/src/components/send/components/ToAddrBox.tsx
++++ b/src/components/send/components/ToAddrBox.tsx
+@@ -12,6 +12,7 @@ import { parseZcashURITargets } from "../../../utils/uris";
+ import SaveContact from "../../common/SaveContact";
+ import { ZEC_SWAP_CHAIN } from "../../appstate/classes/AddressBookEntryClass";
+ import RecipientStatusType from "./RecipientStatusType";
++import ProfileReview from "./ProfileReview";
+ import { recipientVerdict } from "../recipientVerdict";
+ import NameResult, { NameLookup, nameQueryOf, useNameLookup } from "./NameResult";
+ import {
+@@ -492,6 +493,10 @@ const ToAddrBox = ({
+         }
+       />
+
++      {serverChainName === ServerChainNameEnum.testChainName && !toLocal && !znsAlias && (
++        <ProfileReview />
++      )}
++
+       {lookup.kind !== "none" && (
+         <NameResult
+           lookup={lookup}
+diff --git a/src/electron-api.d.ts b/src/electron-api.d.ts
+index 9c4369e..fd998a0 100644
+--- a/src/electron-api.d.ts
++++ b/src/electron-api.d.ts
+@@ -14,6 +14,7 @@ declare global {
+   interface Window {
+     electronAPI: {
+       native: RendererNativeAPI;
++      pvReviewOnly?: boolean;
+       isSandboxed: boolean;
+       isFlatpak: boolean;
+       clipboard: {
+diff --git a/src/root/Root.tsx b/src/root/Root.tsx
+index be0831b..4797a19 100644
+--- a/src/root/Root.tsx
++++ b/src/root/Root.tsx
+@@ -2,15 +2,24 @@ import React from "react";
+ import { MemoryRouter as Router } from "react-router-dom";
+ import { I18nProvider } from "../i18n/I18nProvider";
+ import Routes from "./Routes";
++import { StaticI18n, pickLanguage } from "../i18n/i18n";
++import StartupView from "../components/loadingScreen/StartupView";
+ import { SnackbarHost } from "../components/ui/Snackbar";
+
+-const Root = () => (
+-  <I18nProvider>
+-    <Router initialEntries={["/"]}>
+-      <Routes />
+-    </Router>
+-    <SnackbarHost />
+-  </I18nProvider>
+-);
++const Root = () =>
++  window.electronAPI?.pvReviewOnly ? (
++    <StaticI18n language={pickLanguage(undefined, navigator.languages)}>
++      <Router initialEntries={["/"]}>
++        <StartupView kind="empty" reviewOnly />
++      </Router>
++    </StaticI18n>
++  ) : (
++    <I18nProvider>
++      <Router initialEntries={["/"]}>
++        <Routes />
++      </Router>
++      <SnackbarHost />
++    </I18nProvider>
++  );
+
+ export default Root;
+diff --git a/src/utils/zns.ts b/src/utils/zns.ts
+index c44c247..fdfae37 100644
+--- a/src/utils/zns.ts
++++ b/src/utils/zns.ts
+@@ -123,3 +123,41 @@ export async function resolveZnsAlias(
+ export function _clearZnsCacheForTests(): void {
+   cache.clear();
+ }
++
++export type ProfileCheck = {
++  ok: boolean;
++  reason?: string;
++  binding?: {
++    name: string;
++    address: string;
++    profile: string;
++    issuedAt: number;
++    purpose: "support" | "demo";
++  };
++  current?: {
++    name: string;
++    address: string;
++    tip: number;
++    height: number;
++    confirmations: number;
++    txid: string;
++    checkedAt: number;
++  };
++  repeated?: boolean;
++};
++
++/** No ambient lookups, no cache. A second acknowledgement obtains new data. */
++export function reviewZnsProfile(
++  action: "inspect" | "lookup" | "repeat" | "cancel",
++  text: string,
++  pin: string,
++  consent: boolean,
++): Promise<ProfileCheck> {
++  return ipcRenderer.invoke("zns:review-profile", {
++    action,
++    text,
++    pin,
++    chain: ServerChainNameEnum.testChainName,
++    consent,
++  });
++}

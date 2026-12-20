@@ -1,0 +1,118 @@
+.topbar {
+  container: masthead / inline-size;
+}
+@container masthead (width <= 66.25rem) {
+  .top-inner {
+    min-height: 64px;
+    gap: 6px;
+  }
+  .top-inner > nav,
+  .controls .help {
+    display: none;
+  }
+  .icon.menu {
+    display: inline-flex;
+  }
+  .controls {
+    gap: 3px;
+  }
+}
+@container masthead (40rem <= width <= 66.25rem) {
+  .welcome .top-inner > nav {
+    display: flex;
+    margin-right: 1.25cqi;
+    gap: 2.6cqi;
+  }
+  .welcome nav button {
+    font-size: 0.95rem;
+  }
+}
+@media (max-width: 56.25em) {
+  .page-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .foot {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+  .footnote {
+    order: 3;
+    width: 100%;
+    padding: 4px 0;
+  }
+  .pairs {
+    gap: 6px 10px;
+  }
+  dialog {
+    padding: 0 24px 24px;
+  }
+}
+@media (max-width: 46em) {
+  .modal-head {
+    margin-bottom: 16px;
+    padding: 12px 0;
+  }
+  .modal-head h2 {
+    padding: 0;
+  }
+  .banner {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .banner > span {
+    flex: 1 1 10em;
+  }
+  .foot .mono {
+    display: none;
+  }
+}
+@media (max-width: 35em) {
+  .top-inner {
+    min-height: 60px;
+  }
+  .foot {
+    padding: 6px 12px 10px;
+  }
+  .foot .link {
+    font-size: 0.875rem;
+  }
+  .profile .actions :is(.button, .file-picker) {
+    width: 100%;
+  }
+  .hash {
+    gap: 3px;
+  }
+  .receiver {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  dialog {
+    padding: 0 16px 20px;
+    max-height: 94dvh;
+  }
+  .notice,
+  .match {
+    gap: 8px;
+  }
+}
+@media (max-width: 23.75em) {
+  .wrap {
+    width: calc(100% - 24px);
+  }
+  .controls {
+    gap: 0;
+  }
+  .foot .link svg {
+    display: none;
+  }
+}
+@container masthead (width <= 36rem) {
+  .top-inner {
+    flex-wrap: wrap;
+    padding-block: 6px;
+  }
+  .controls {
+    margin-left: auto;
+  }
+}

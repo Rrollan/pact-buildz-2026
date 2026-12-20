@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 288" fill="none">
+ <path fill="#ffc54c" d="M78 58C117-27 283-6 311 112c23 95-76 172-177 156C23 251 26 139 78 58Z"/>
+ <g transform="rotate(12 231 120)" stroke="#282524" stroke-width="4" stroke-linecap="round">
+ <rect x="172" y="56" width="116" height="148" rx="16" stroke-dasharray="7 13" fill="#ffdc86"/>
+ <path d="M209 114c0-31 45-30 45-6 0 17-22 17-22 32" stroke-width="10"/>
+ <circle cx="232" cy="163" r="4" fill="#282524"/>
+ </g>
+ <g transform="rotate(-14 125 131)">
+ <rect x="65" y="48" width="129" height="159" rx="18" fill="#fff"/>
+ <path d="M89 79h39m-39 19h77m-77 18h64" stroke="#ff793a" stroke-linecap="round" stroke-width="9"/>
+ <g fill="#292629"><ellipse cx="110" cy="154" rx="4" ry="7"/><ellipse cx="153" cy="154" rx="4" ry="7"/></g>
+ <path d="M122 162q7 15 20 0M66 133q-42 7-36-31l-9 7m9-7 7 8" stroke="#292629" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <path d="m174 158 29 6 36-13" stroke="#292629" stroke-width="5" stroke-linecap="round"/>
+ <path d="M202 233q-3 26-25 34l-10-3m70-27q8 24 27 27l6-6" stroke="#292629" stroke-width="5" stroke-linecap="round"/>
+ <path fill="#5070fa" d="M171 186c16-28 19-68 55-64 30 3 25 41 47 75 25 39-17 54-62 52-52-2-74-19-40-63Z"/>
+ <path stroke="#282524" stroke-width="11" stroke-linecap="round" d="m257 187 20 43"/>
+ <circle cx="243" cy="159" r="39" fill="#b5e9fc" stroke="#282524" stroke-width="9"/>
+ <circle cx="241" cy="160" r="24" fill="white"/><ellipse cx="250" cy="151" rx="11" ry="15" fill="#292629"/><circle cx="252" cy="146" r="3" fill="white"/>
+ <ellipse cx="188" cy="169" rx="4" ry="7" fill="#292629"/>
+ <path d="M204 207q7-9 15-2m16 14q24 18 36-7" stroke="#292629" stroke-width="4.5" stroke-linecap="round"/>
+ <path d="m264 207 12-6m-9 12 12-6" stroke="#292629" stroke-width="8" stroke-linecap="round"/>
+ <path d="m39 45-10-9m24-3-1-15m255 173 17-5m-17 21 18 9" stroke="#292629" stroke-width="5" stroke-linecap="round"/>
+ <path d="M316 19q2 29 25 30-23 4-25 31-3-27-25-31 22-2 25-30M48 196q3 28 22 29-20 2-22 26-4-23-22-26 21-3 22-29" fill="#ff816d"/>
+</svg>
